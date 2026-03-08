@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hospital Appointment</title>
+<style>
+body{
+background:#111;
+color:#eee;
+font-family:Arial;
+}
+.container{
+width:600px;
+margin:auto;
+background:#1e1e1e;
+padding:20px;
+margin-top:40px;
+border-radius:5px;
+}
+input,select,textarea,button{
+width:100%;
+padding:8px;
+margin-top:5px;
+margin-bottom:15px;
+background:#222;
+color:#eee;
+border:1px solid #444;
+}
+fieldset{
+border:1px solid #444;
+margin-bottom:20px;
+}
+legend{
+padding:5px 10px;
+}
+.radio-group input,.checkbox-group input{
+width:auto;
+margin-right:5px;
+}
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+z-index:10;
+}
+.popup-content{
+background:#1e1e1e;
+width:300px;
+padding:20px;
+margin:200px auto;
+text-align:center;
+border:1px solid #444;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="formBox">
+<form id="appointmentForm">
+
+<fieldset>
+<legend>Personal Details</legend>
+
+<label>Full Name</label>
+<input type="text" id="name">
+
+<label>Mobile Number</label>
+<input type="text" id="mobile">
+
+<label>Gender</label>
+<div class="radio-group">
+<input type="radio" name="gender" value="Male">Male
+<input type="radio" name="gender" value="Female">Female
+<input type="radio" name="gender" value="Other">Other
+</div>
+
+<label>Appointment Date</label>
+<input type="date" id="date">
+
+</fieldset>
+
+<fieldset>
+<legend>Appointment Details</legend>
+
+<label>Select Department</label>
+<select id="dept">
+<option>Cardiology</option>
+<option>Ortho</option>
+<option>Neurology</option>
+</select>
+
+<label>Available Doctors</label>
+<select id="doctors" multiple size="4">
+<option>Dr. Sharma</option>
+<option>Dr. Mehta</option>
+<option>Dr. Rao</option>
+<option>Dr. Kumar</option>
+</select>
+
+<label>Time Slot</label>
+<div class="radio-group">
+<input type="radio" name="time">Morning
+<input type="radio" name="time">Afternoon
+<input type="radio" name="time">Evening
+</div>
+
+</fieldset>
+
+<fieldset>
+<legend>Symptoms</legend>
+<textarea id="symptoms"></textarea>
+</fieldset>
+
+<div class="checkbox-group">
+<input type="checkbox" id="agree">I agree to hospital policies
+</div>
+
+<button type="button" onclick="validateForm()">Submit</button>
+
+</form>
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-content">
+<h3>Appointment Submitted</h3>
+<button onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<script>
+function validateForm(){
+var name=document.getElementById("name").value.trim();
+var mobile=document.getElementById("mobile").value.trim();
+var date=document.getElementById("date").value;
+var doctors=document.getElementById("doctors");
+var symptoms=document.getElementById("symptoms").value.trim();
+var agree=document.getElementById("agree").checked;
+
+if(name===""){
+alert("Name cannot be empty");
+return;
+}
+
+var mobilePattern=/^[0-9]{10}$/;
+if(!mobilePattern.test(mobile)){
+alert("Mobile must be 10 digits");
+return;
+}
+
+var today=new Date().toISOString().split("T")[0];
+if(date<today){
+alert("Date cannot be past");
+return;
+}
+
+var doctorSelected=false;
+for(var i=0;i<doctors.options.length;i++){
+if(doctors.options[i].selected){
+doctorSelected=true;
+}
+}
+if(!doctorSelected){
+alert("Select at least one doctor");
+return;
+}
+
+var gender=document.getElementsByName("gender");
+var genderSelected=false;
+for(var i=0;i<gender.length;i++){
+if(gender[i].checked){
+genderSelected=true;
+}
+}
+if(!genderSelected){
+alert("Select gender");
+return;
+}
+
+var time=document.getElementsByName("time");
+var timeSelected=false;
+for(var i=0;i<time.length;i++){
+if(time[i].checked){
+timeSelected=true;
+}
+}
+if(!timeSelected){
+alert("Select time slot");
+return;
+}
+
+if(symptoms.length<30){
+alert("Symptoms must be at least 30 characters");
+return;
+}
+
+if(!agree){
+alert("You must agree to hospital policies");
+return;
+}
+
+document.getElementById("formBox").style.background="#063";
+document.getElementById("popup").style.display="block";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
